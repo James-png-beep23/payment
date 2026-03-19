@@ -1,0 +1,18 @@
+
+    <Layouts.app flash={@flash}>
+      <.header>
+        {@page_title}
+        <:subtitle>Use this form to manage catalog records in your database.</:subtitle>
+      </.header>
+
+      <.form for={@form} id="catalog-form" phx-change="validate" phx-submit="save">
+        <.input field={@form[:name]} type="text" label="Name" />
+        <.input field={@form[:price]} type="text" label="Price" />
+        <.input field={@form[:phone]} type="text" label="Phone" />
+        <footer>
+          <.button phx-disable-with="Saving..." variant="primary">Save Catalog</.button>
+          <.button navigate={return_path(@return_to, @catalog)}>Cancel</.button>
+        </footer>
+      </.form>
+    </Layouts.app>
+ 
